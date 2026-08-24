@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIFAR-10 Classifier</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CIFAR-10 Image Classifier</h1>
+        <p class="subtitle">Upload an image to classify: airplane, car, bird, cat, deer, dog, frog, horse, ship, truck</p>
+
+        <div class="model-info">
+            <span>Model: {{ model_version }}</span>
+            <span>Dataset: {{ dataset }}</span>
+            <span>Accuracy: {{ model_accuracy }}</span>
+        </div>
+
+        <div class="upload-box">
+            <input type="file" id="imageInput" accept="image/*">
+            <label for="imageInput">Choose an Image</label>
+            <button id="predictBtn">Predict</button>
+        </div>
+
+        <div class="preview-box">
+            <img id="imagePreview" src="#" alt="Image Preview" style="display: none;">
+        </div>
+
+        <div id="result" class="result-box" style="display: none;">
+            <h2>Prediction: <span id="predictionText"></span></h2>
+            <p>Confidence: <span id="confidenceText"></span>%</p>
+        </div>
+
+        <div id="loader" style="display: none;">Classifying...</div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
